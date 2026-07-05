@@ -19,7 +19,7 @@ const NAV = `
   </ul>
   <button class="nav-mob-btn" id="mob-toggle" aria-label="Menu">
     <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      <line class="bar bar-top" x1="3" y1="6" x2="21" y2="6"/><line class="bar bar-mid" x1="3" y1="12" x2="21" y2="12"/><line class="bar bar-bot" x1="3" y1="18" x2="21" y2="18"/>
     </svg>
   </button>
   <a href="contact.html" class="btn-primary nav-cta">Get a Free Quote</a>
@@ -231,6 +231,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => {
     if (e.target.closest('#mob-toggle')) {
       document.getElementById('mob-nav')?.classList.toggle('open');
+      document.getElementById('mob-toggle')?.classList.toggle('open');
     }
   });
 });

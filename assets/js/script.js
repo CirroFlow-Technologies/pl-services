@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.target.querySelectorAll('.t-btn').forEach(b => { b.disabled = true; b.style.opacity = '.5'; });
   });
 
-  // Scroll-reveal (simple fade-in on scroll)
+  // Scroll-reveal (fade-in on scroll, staggered per grid)
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting) {
@@ -150,10 +150,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }, { threshold: 0.1 });
 
-  document.querySelectorAll('.svc-card, .rv-card, .why-item, .step-card, .g-item, .stat-card').forEach(el => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity .5s ease, transform .5s ease';
-    observer.observe(el);
+  const revealGroups = document.querySelectorAll(
+    '.svc-grid, .reviews-grid, .why-grid, .steps-grid, .gallery-grid, .stat-grid, .info-grid-3, .county-grid, .ph-grid, .ph-grid-4'
+  );
+  revealGroups.forEach(group => {
+    Array.from(group.children).forEach((el, i) => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = `opacity .5s ease ${(i % 6) * 0.07}s, transform .5s ease ${(i % 6) * 0.07}s`;
+      observer.observe(el);
+    });
   });
+
+  // Nav shadow after scrolling past the hero
+  const siteNav = document.querySelector('.site-nav');
+  if (siteNav) {
+    const onScroll = () => siteNav.classList.toggle('scrolled', window.scrollY > 40);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
 });
