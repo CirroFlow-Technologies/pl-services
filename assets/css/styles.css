@@ -291,6 +291,8 @@ textarea.ff{resize:vertical;min-height:90px;font-family:var(--fb)}
 .fc-item a:hover{color:var(--accent)}
 .footer-bottom{border-top:1px solid var(--border);padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
 .footer-bottom p{font-size:13px;color:var(--muted)}
+.footer-bottom p a{color:var(--muted);text-decoration:underline;text-decoration-color:var(--border-s);transition:color var(--t),text-decoration-color var(--t)}
+.footer-bottom p a:hover{color:var(--accent);text-decoration-color:var(--accent)}
 .fb-links{display:flex;gap:24px}
 .fb-links a{font-size:13px;color:var(--muted);transition:color var(--t)}
 .fb-links a:hover{color:var(--text)}
