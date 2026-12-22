@@ -1,0 +1,36 @@
+<section class="quote-section" id="quote">
+  <div class="container quote-inner">
+    <form class="qf-form" id="quote-form">
+      <h2>Tell Peyton what you need</h2>
+      <p class="qf-sub">Tap a few boxes and we'll write the message for you. Quotes are free.</p>
+      <fieldset>
+        <legend>What needs doing?</legend>
+        <div class="svc-toggles">
+          <label class="t-btn"><input type="checkbox" name="svc" value="snow removal"><span>Snow removal</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="Christmas lights"><span>Christmas lights</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="car detailing"><span>Car detailing</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="lawn care"><span>Lawn care</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="junk removal"><span>Junk removal</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="furniture moving"><span>Moving</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="gutter cleaning"><span>Gutters</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="power washing"><span>Power washing</span></label>
+        </div>
+      </fieldset>
+      <div class="form-row">
+        <div><label for="q-name">Your name</label><input class="ff" id="q-name" name="name" type="text" autocomplete="given-name"></div>
+        <div><label for="q-town">Town or address</label><input class="ff" id="q-town" name="town" type="text" autocomplete="address-level2"></div>
+      </div>
+      <div><label for="q-note">Anything else? <span>(optional)</span></label><textarea class="ff" id="q-note" name="note" rows="3" placeholder="Two-car driveway, need it done before work"></textarea></div>
+    </form>
+    <div class="q-phone">
+      <div class="q-phone-top"><img src="{{root}}assets/images/peyton-avatar.webp" width="44" height="44" alt="" loading="lazy"><div><strong>Peyton, PL Services</strong><span>{{phone}}</span></div></div>
+      <div class="q-thread"><p class="q-bubble" id="q-preview" aria-live="off">Hi Peyton, I found PL Services online and I'd like a free quote.</p></div>
+      <div class="q-send">
+        <a class="btn-primary" id="q-text" href="sms:{{phone_e164}}">Text this to Peyton</a>
+        <a class="btn-outline" id="q-mail" href="mailto:{{email}}?subject=Quote%20request">Email it instead</a>
+        <button class="q-copy" id="q-copy" type="button">Copy the message</button>
+      </div>
+      <p class="form-note" id="q-status" role="status">Opens your own messages app. You press send.</p>
+    </div>
+  </div>
+</section>

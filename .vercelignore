@@ -1,0 +1,6 @@
+_partials/
+_source/
+_qa.html
+build.py
+.claude/
+README.md

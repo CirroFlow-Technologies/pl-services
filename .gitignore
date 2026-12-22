@@ -20,3 +20,7 @@ out/
 .claude/*
 !.claude/skills/
 !.claude/skills/**
+
+# Original full-size photos and video (kept locally, not in git)
+_source/
+_qa.html
