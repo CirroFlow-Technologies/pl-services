@@ -9,8 +9,9 @@ Professional static website for PL Services LLC, a home and lawn service company
 - **Photo Gallery** — Before/after gallery showcasing real jobs
 - **Contact & Quotes** — Free quote form with CTA buttons
 - **Google Maps** — Embedded map showing service areas
-- **Reviews** — Customer testimonials and ratings
-- **Component System** — Injected nav, footer, ticker, and quote form via `components.js`
+- **Reviews** — Google rating, linking to the reviews on Google
+- **Shared blocks** — Nav, footer, quote form and map live in `_partials/` and are stamped into pages by `python3 build.py`
+- **Snow hero** — The homepage lawn is under snow that clears on load; visitors can shovel the rest
 
 ## Pages
 
@@ -20,6 +21,7 @@ Professional static website for PL Services LLC, a home and lawn service company
 - `junk-removal.html` — Junk removal & moving service
 - `gutter-cleaning.html` — Gutter cleaning & property services
 - `snow-removal.html` — Snow removal service
+- `christmas-lights.html` — Christmas light hanging and takedown
 - `about.html` — About PL Services
 - `contact.html` — Contact form & FAQ
 - `gallery.html` — Full before/after gallery
@@ -32,16 +34,14 @@ Hosted on Vercel. Push to `main` branch to auto-deploy.
 ## Technology
 
 - Pure HTML5 / CSS3 / Vanilla JavaScript
-- No build tool required — open `index.html` in browser or deploy as-is
-- Google Fonts (Barlow Condensed, DM Sans)
+- Edit `_partials/`, then run `python3 build.py` (no other tooling)
+- Archivo font, self-hosted
 - SVG icons (no emoji)
 - Responsive CSS Grid / Flexbox
 
 ## Local Development
 
-Open any `.html` file in a browser. No server or build step needed.
-
-For live reload during development:
+Asset links start at the site root, so use a local server:
 ```bash
 python -m http.server 8000
 # Then visit http://localhost:8000

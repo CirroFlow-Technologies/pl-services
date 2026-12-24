@@ -1,62 +1,54 @@
 ---
 name: pl-services-website-build
-description: Guidance for working on the PL Services LLC website — a static HTML/CSS/JS site (no build system) with a dark cyan-accent design system, a JS component-injection architecture for shared nav/footer/forms, and deployment via GitHub -> Vercel. Covers the design tokens, the component injection pattern, image and hero-background conventions, mobile-optimization gotchas, and several hard-won fixes (inline grid-template-columns silently breaking responsive layouts, cropping AI-generated video watermarks with CSS transforms, iOS input auto-zoom, cache-busting on a plain static host). Use this whenever editing or adding pages in the pl-services repo, debugging a layout/mobile/responsive bug on it, or building a new static multi-page service-business website from scratch that wants this same dark-theme + component-injection pattern.
+description: Guidance for working on the PL Services LLC website, a static HTML/CSS/JS site with a daylight snow/navy/cyan design system, an interactive snow-clearing hero, shared nav/footer/quote/map partials stamped in by build.py, and deployment via GitHub -> Vercel. Covers the design tokens, partials, snow scene, before/after sliders, image conventions and mobile/responsive gotchas. Use this whenever editing or adding pages in the pl-services repo or debugging a layout, mobile or responsive bug on it.
 ---
 
 # PL Services website — architecture and conventions
 
-PL Services LLC (Sandusky, Ohio — lawn care, mobile detailing, junk removal, gutter cleaning, snow removal) has a 10-page static site with no build step: plain HTML, one shared CSS file, two shared JS files. Everything renders by opening the `.html` files directly or serving the folder as static files — there's no npm, no bundler, no framework. Keep it that way; adding a build system would be a net loss for a site this size and would break the "just edit and refresh" workflow the client relies on.
+PL Services LLC (Sandusky, Ohio — lawn care, mobile detailing, junk removal, gutter cleaning, snow removal) has a static site of plain HTML, one shared CSS file and one JS file. Shared blocks are stamped into the pages by `build.py` (Python standard library only). Everything renders by opening the `.html` files directly or serving the folder as static files — there's no npm, no bundler, no framework. Keep it that way; adding a build system would be a net loss for a site this size and would break the "just edit and refresh" workflow the client relies on.
 
 ## Where things live
 
 - **Real repo**: `pl-services/` (git-tracked, remote `ClearPath-Technology-Partners/pl-services`, deployed to Vercel on push to `main`)
 - **Stale duplicate**: a root-level `assets/` folder exists one directory up from `pl-services/`, left over from before the repo got reorganized into a subfolder. It is **not** git-tracked and is **not** what gets deployed. New photos/videos the client drops in tend to land here by habit (same folder name, different path) — always check `pl-services/assets/images/` is where you're actually adding files, and copy from the stale folder into the real one when needed. This mismatch has caused confusion more than once; if an image "isn't showing up," check you didn't edit the wrong copy.
 - `assets/css/styles.css` — the entire design system and every page's styles, one file
-- `assets/js/components.js` — shared HTML fragments (nav, footer, forms) injected at runtime
-- `assets/js/script.js` — page interactivity (FAQ accordion, scroll-reveal, hero beam animation, star ratings, etc.)
+- `_partials/` — shared nav, footer, proof strip, quote form and county map, plus `site.json` (phone, email, review count, links)
+- `build.py` — stamps the partials into every page
+- `assets/js/script.js` — menu, sliders, job picker, FAQ, quote builder and the snow scene
+- `assets/fonts/` — self-hosted Archivo (variable weight and width)
 - `assets/images/`, `assets/videos/` — all media, referenced with URL-encoded spaces (`%20`) since filenames keep their natural spaces (e.g. `Snow Removal Hero Image.png` → `Snow%20Removal%20Hero%20Image.png`)
 
 ## Design system
 
-Every visual value is a CSS custom property defined once at the top of `styles.css`:
+Tokens are at the top of `styles.css`; use them instead of hardcoded values. The palette comes from the logo: `--snow` page background, `--navy` headings and dark bands, `--cobalt` accents and links, `--cyan` as a fill, `--orange` for quote/text buttons only.
 
-```css
---bg:#07090f; --surface:#0d1525; --accent:#49DCF7; --text:#E8FAFB; --muted:#6d85a0;
---border:rgba(73,220,247,.1); --border-s:rgba(73,220,247,.25);
---r:6px; --rl:12px; --rxl:20px;
---fd:'Barlow Condensed',sans-serif; --fb:'DM Sans',sans-serif;
-```
+- Orange buttons carry `--ink` text. White on orange fails contrast.
+- Cyan is never text on a light background. Use `--cobalt` there.
+- One family, Archivo: headings are wide and heavy (`font-stretch:114%`, weight 850), sentence case. Body is normal width.
+- The leaning divider on sliders and the slanted hero photos echo the slant of the logo.
+- The logo's navy outline disappears on navy, so in the footer it sits on a white plate.
 
-Dark background, cyan accent, Barlow Condensed for display/headings (uppercase, tight leading), DM Sans for body text. When adding new UI, reach for these tokens instead of hardcoding colors or radii — that's what keeps 10 pages feeling like one product.
+## Snow scene
 
-## Component injection pattern
+`.snowy` heroes (home and snow removal) paint snow on a canvas over a photo, clear it in three passes on load, then let visitors clear more by mouse or swipe. The code is the `.scene` block in `script.js`. The area behind `.copy` is never cleared, so the text always sits on plain snow. With reduced motion it is drawn already cleared; without JS the photo shows with a soft edge. Below 900px the scene becomes a banner above the copy.
 
-Rather than repeating nav/footer/forms HTML across 10 files, `components.js` defines them as JS template strings (`NAV`, `FOOTER`, `TICKER`, `QUOTE_FORM`, `AREA_BAND`, `MAP_SECTION`) and injects each into a placeholder div at page load:
+## Partials
 
-```html
-<div id="nav-ph"></div>
-...
-<div id="footer-ph"></div>
-<script src="assets/js/components.js"></script>
-```
-
-```js
-document.getElementById('nav-ph').innerHTML = NAV;
-document.getElementById('footer-ph').innerHTML = FOOTER;
-```
-
-If you need to change something in the nav, footer, quote form, or service-area band, edit it **once** in `components.js` — never copy-paste that markup into an individual page. If a page needs one of these blocks, add the matching placeholder div (`#nav-ph`, `#quote-ph`, `#area-ph`, `#footer-ph`, `#ticker-ph`) rather than inlining the HTML.
+Edit nav, footer, proof strip, quote form and map once in `_partials/`, then run `python3 build.py`. Never edit between the `<!-- @partial x -->` and `<!-- @end x -->` markers: the next build overwrites it. Run `python3 build.py --check` before committing. The warning about `googlece9ae6a17aa107e5.html` is expected: it is Google's verification file, not a page.
 
 ## Image and hero-background conventions
 
-- Full-width page heroes use a `.page-hero-photo` div with an inline `background-image` and a `::after` gradient overlay (`.page-hero-photo::after`) for text readability — this pattern is consistent across every service page.
+- Inner page heroes put the copy on snow and an `<img class="page-hero-photo">` beside it, cut on a slant and with no dark overlay. `.page-hero.plain` is the cyan version with no photo; `.page-hero.night` is the Christmas lights page.
+- The `hero-*-wide` images and the snow, lights, gutters and home videos are generated scenes, not PL Services jobs. Use them only as hero backgrounds, never as service tiles, before/afters or gallery photos. `hero-home-wide` and `home.mp4`/`snow.mp4` are currently unused.
+- `#hero-video` in a page hero gets a play/pause button from `script.js`; phones, reduced motion and data saver start on the still. Any `.ph-item` photo opens in the full-size viewer.
+- Most job photos are only 414px square. Don't show them much wider than about 420px.
 - Before/after photo grids use `.ph-grid` (3-col) or `.ph-grid-4` (4-col), both with responsive breakpoints already defined in `styles.css` (collapsing to 2-col at 768px, 1-col at 480px).
 - **Never add `style="grid-template-columns:repeat(N,1fr)"` inline on a grid element.** Inline styles always win over class-based CSS regardless of media queries, so an inline grid override makes that element immune to the responsive breakpoints — it'll stay stuck at N columns on a 375px phone screen, causing horizontal overflow and squished/unreadable content. This exact bug hit `gallery.html`, `lawn-care.html`, and `gutter-cleaning.html` in earlier passes. If a section needs a non-default column count, give it a dedicated class (see `.ph-grid-4`, `.info-grid-3`, `.county-grid` for the established pattern) and put the override in CSS where the media queries can reach it.
 - New hero photos should be at least ~1600px on the long edge — anything smaller gets visibly soft when stretched to fill a full-width banner. The client has occasionally supplied ~400x400px thumbnail-sized photos; if a hero photo looks blurry, check its actual pixel dimensions before assuming it's a CSS bug.
 
 ## Hero video background
 
-The homepage hero plays a looping video instead of a static image. Two things matter for this to behave correctly on mobile:
+The lawn care hero plays a looping video over its photo on large screens. Two things matter for this to behave correctly on mobile:
 
 1. **Don't rely on the raw `autoplay` attribute.** Use `muted loop playsinline` on the `<video>` tag, then drive playback from JS:
    ```js
@@ -73,10 +65,6 @@ The homepage hero plays a looping video instead of a static image. Two things ma
    .hero-video-bg{ transform:scale(1.2); transform-origin:20% 50%; }
    ```
    Tune the scale/origin empirically: temporarily zoom the video 4x anchored at the suspect corner (`transform:scale(4); transform-origin:bottom right`) to see exactly where the mark sits, then dial in the smallest scale that reliably pushes it out of frame across a few test viewport widths (a very wide desktop, a laptop, and mobile portrait — they crop very differently).
-
-## Google-style review cards
-
-The site has no real customer photos, so review cards use the same fallback Google Reviews itself uses: a colored circle with the reviewer's initials, plus a small multi-color Google "G" SVG badge in the corner for authenticity. Avatar background color rotates through a 6-color palette via `nth-child` CSS selectors scoped to `.reviews-grid .rv-card` so adjacent cards don't repeat colors. Star ratings render as gold (`#FBBC04`, Google's actual star color) SVG icons — a JS helper in `script.js` reads a `data-rating="5"` attribute on `.rv-stars` and builds the 5 stars from a single path constant, rather than hand-writing SVG markup per card. Add new reviews by copying the existing card markup structure and setting `data-rating`; don't hardcode star SVGs by hand.
 
 ## Mobile optimization checklist
 
