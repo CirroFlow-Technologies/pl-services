@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=11">
+<link rel="stylesheet" href="/assets/css/styles.css?v=13">
 </head>
 <body>
 <!-- @partial nav -->
@@ -121,7 +121,7 @@
 </section>
 <!-- @end quote -->
 <section class="section">
-  <div class="container"><iframe class="map" title="Map of the PL Services service area" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d764473.2118066788!2d-82.163854!3d41.54275815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x61c94b875753b181%3A0xace746070fc66157!2sPL%20Services%20LLC!5e0!3m2!1sen!2sus!4v1782784009280!5m2!1sen!2sus"></iframe></div>
+  <div class="container"><iframe class="map" title="Map of the PL Services service area" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen hidden data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d764473.2118066788!2d-82.163854!3d41.54275815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x61c94b875753b181%3A0xace746070fc66157!2sPL%20Services%20LLC!5e0!3m2!1sen!2sus!4v1782784009280!5m2!1sen!2sus"></iframe><div class="map map-off"><p>The map comes from Google, which uses cookies.</p><div class="page-hero-ctas"><button type="button" class="btn-primary" data-show-map>Show the map</button><a class="btn-outline" href="https://www.google.com/maps?cid=12459003890287141207" target="_blank" rel="noopener">Open in Google Maps</a></div></div></div>
 </section>
 
 <!-- FAQ -->
@@ -220,12 +220,13 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 PL Services LLC. Website by <a href="https://www.cirroflowtech.com/" target="_blank" rel="noopener noreferrer">CirroFlow Technologies, LLC</a>.</p>
-      <a href="privacy.html">Privacy</a>
+      <div class="footer-legal"><a href="privacy.html">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></div>
     </div>
   </div>
 </footer>
 <div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="sms:+14405416681">Text for a quote</a></div>
 <!-- @end footer -->
+<script src="/assets/js/analytics.js?v=1" defer></script>
 <script src="/assets/js/script.js?v=7" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

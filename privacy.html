@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=11">
+<link rel="stylesheet" href="/assets/css/styles.css?v=13">
 </head>
 <body>
 <!-- @partial nav -->
@@ -73,11 +73,12 @@
 <main id="main">
 <section class="page-hero plain"><div class="container page-hero-c"><h1>Privacy</h1></div></section>
 <section class="section"><div class="container prose">
-<p>Last updated December 22, 2026.</p>
+<p>Last updated December 24, 2026.</p>
 <h2>What this site collects</h2>
 <p>The quote form writes a message in your browser. It isn't saved or sent by this website. When you press the button, your own text or email app opens with the message, and nothing goes out until you send it.</p>
 <p>We use Vercel Web Analytics to count visits and see which pages are popular. It doesn't use cookies and doesn't identify you.</p>
-<p>The contact page shows a Google map. Google may receive your IP address when it loads.</p>
+<h2>Cookies</h2>
+<p>The contact page can show a Google map, and Google may set cookies and receive your IP address when it loads. It only loads if you accept cookies or press "Show the map". Your choice is saved in your browser. You can change it any time with "Cookie settings" at the bottom of every page.</p>
 <h2>What happens to messages you send</h2>
 <p>If you text, call or email us, we use your details to answer you and do the work. We don't sell them.</p>
 <h2>Questions, or want something deleted?</h2>
@@ -126,12 +127,13 @@
     </div>
     <div class="footer-bottom">
       <p>&copy; 2026 PL Services LLC. Website by <a href="https://www.cirroflowtech.com/" target="_blank" rel="noopener noreferrer">CirroFlow Technologies, LLC</a>.</p>
-      <a href="privacy.html" aria-current="page">Privacy</a>
+      <div class="footer-legal"><a href="privacy.html" aria-current="page">Privacy</a><button type="button" data-cookie-settings>Cookie settings</button></div>
     </div>
   </div>
 </footer>
 <div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="sms:+14405416681">Text for a quote</a></div>
 <!-- @end footer -->
+<script src="/assets/js/analytics.js?v=1" defer></script>
 <script src="/assets/js/script.js?v=7" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

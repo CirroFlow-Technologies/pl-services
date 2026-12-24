@@ -79,6 +79,10 @@ A few gotchas specific to this project:
 - Section padding drops at each breakpoint (100px desktop → 56px tablet → 40px mobile) specifically because the client complained about excessive scrolling on mobile. Don't let new sections default back to desktop padding values without a mobile override.
 - The existing breakpoints are 1024px (small desktop/large tablet), 768px (tablet), 480px (phone) — reuse these rather than inventing new ones, so the cascade stays predictable.
 
+## Cookies and analytics
+
+`assets/js/analytics.js` holds the cookie banner. The contact page map stays in `data-src` until the visitor accepts or presses "Show the map". Google Analytics is off until `GA_ID` in that file is set. Then update the Cookies section of `privacy.html` to mention it. Never load anything that sets cookies outside this file.
+
 ## Cache-busting
 
 CSS/JS are linked with a `?v=N` query string (`styles.css?v=5`, `script.js?v=3`) because the plain static hosts used here (Python's `http.server` locally, and depending on config, the production host) don't reliably send cache-control headers — browsers can serve a stale cached copy of a CSS/JS file indefinitely even after a hard reload, especially across dev-server restarts. **Bump the version number on every file whose content changed** when you commit, or you (and site visitors) may be testing against stale styles/scripts without realizing it. This bit debugging sessions more than once — if a change "isn't showing up" in the preview, suspect the cache before suspecting the code.
