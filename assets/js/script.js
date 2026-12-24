@@ -156,39 +156,55 @@ document.documentElement.classList.add('js');
     b.addEventListener('click', () => b.setAttribute('aria-expanded', b.parentElement.classList.toggle('open')));
   });
 
-  // Quote builder: writes the message, then hands it to the visitor's own text or email app.
-  // Nothing is stored or sent by the site, so it never claims a message was sent.
+  // Quote form: posts to the Make webhook in the form's action (set in _partials/site.json).
+  // Nothing is sent unless name, phone, email and at least one service are filled in.
   const form = $('#quote-form');
   if (form) {
-    const text = $('#q-text'), mail = $('#q-mail'), copy = $('#q-copy'), out = $('#q-preview'), status = $('#q-status');
-    const num = text.getAttribute('href'), addr = mail.getAttribute('href').split('?')[0];
+    // On pages that already hold the form, the "Get a free quote" links stay on the page
+    $$('a[href$="contact.html#quote"]').forEach(a => { a.href = '#quote'; });
+    form.noValidate = true;
+    const status = $('#q-status'), button = $('[type=submit]', form), jobs = $$('[name=project]', form);
     const pre = document.body.dataset.service;
-    if (pre) $$('[name=svc]', form).forEach(c => { c.checked = c.value === pre; });
-    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a.at(-1);
-    const build = () => {
-      const f = new FormData(form), s = f.getAll('svc'), n = f.get('name').trim(), t = f.get('town').trim(), d = f.get('note').trim();
-      return `Hi Peyton, ${n ? `this is ${n}. ` : ''}I found PL Services online and I'd like a free quote${s.length ? ' for ' + list(s) : ''}.` +
-        (t ? ` I'm in ${t}.` : '') + (d ? ` ${d}` : '');
-    };
-    const sync = () => {
-      const m = build(); out.textContent = m;
-      text.href = `${num}?&body=${encodeURIComponent(m)}`;          // "?&" works on both iOS and Android
-      mail.href = `${addr}?subject=${encodeURIComponent('Quote request')}&body=${encodeURIComponent(m)}`;
-    };
-    form.addEventListener('input', sync); form.addEventListener('submit', e => e.preventDefault());
-    sync();
-    const opened = app => () => { status.textContent = `Your ${app} app should be open with this filled in. Press send there and Peyton has it. Nothing opened? Call 440-541-6681.`; };
-    text.addEventListener('click', opened('messages')); mail.addEventListener('click', opened('email'));
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(build()); status.textContent = 'Copied. Text it to 440-541-6681.'; }
-      catch { status.textContent = 'Could not copy. Text 440-541-6681 and tell us what you need.'; }
+    const preselect = () => jobs.forEach(c => { c.checked = c.value === pre; });
+    if (pre) preselect();
+    const say = (text, kind = '') => { status.textContent = text; status.className = 'form-note ' + kind; };
+    const list = a => a.length < 3 ? a.join(' and ') : a.slice(0, -1).join(', ') + ', and ' + a.at(-1);
+    const mark = (els, ok) => els.forEach(el => el.setAttribute('aria-invalid', String(!ok)));
+    const rules = [
+      [[form.elements.name], v => v, 'your name'],
+      [[form.elements.phone], v => v.replace(/\D/g, '').length >= 10, 'a phone number with area code'],
+      [[form.elements.email], v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v), 'a valid email'],
+      [jobs, () => jobs.some(c => c.checked), 'at least one service'],
+    ];
+    form.addEventListener('input', e => mark(e.target.name === 'project' ? jobs : [e.target], true));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (button.disabled) return;
+      const missing = rules.filter(([els, test]) => { const ok = Boolean(test(els[0].value.trim())); mark(els, ok); return !ok; });
+      if (missing.length) {
+        say(`Please add ${list(missing.map(m => m[2]))}.`, 'is-error');
+        missing[0][0][0].focus();
+        return;
+      }
+      button.disabled = true; say('Sending your request…');
+      const f = new FormData(form), get = k => f.get(k).trim();
+      try {
+        const res = await fetch(form.getAttribute('action'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: get('name'), phone: get('phone'), email: get('email'), town: get('town'),
+            project: f.getAll('project').join(', '), message: get('message'),
+            submittedAt: new Date().toISOString(), source: location.href,
+          }),
+        });
+        if (!res.ok) throw new Error(res.status);
+        form.reset(); if (pre) preselect();
+        say("Thanks! We got your request and we'll be in touch soon.", 'is-sent');
+      } catch {
+        say("That didn't go through. Please call 440-541-6681 and we'll get you a quote.", 'is-error');
+      } finally { button.disabled = false; }
     });
-    // Desktop browsers often have no texting app, so lead with email there
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
-      mail.className = 'btn-primary'; mail.textContent = 'Email this to Peyton';
-      text.className = 'btn-outline'; text.textContent = 'Text it instead';
-      text.before(mail); status.textContent = 'Opens your own email app. You press send.';
-    }
   }
 
   // Keep the picture visible until a frame is actually playing. On small screens
