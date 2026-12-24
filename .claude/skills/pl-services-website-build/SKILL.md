@@ -79,6 +79,10 @@ A few gotchas specific to this project:
 - Section padding drops at each breakpoint (100px desktop → 56px tablet → 40px mobile) specifically because the client complained about excessive scrolling on mobile. Don't let new sections default back to desktop padding values without a mobile override.
 - The existing breakpoints are 1024px (small desktop/large tablet), 768px (tablet), 480px (phone) — reuse these rather than inventing new ones, so the cascade stays predictable.
 
+## Cookies and analytics
+
+`assets/js/analytics.js` holds the cookie banner. The contact page map stays in `data-src` until the visitor accepts or presses "Show the map". Google Analytics is off until `GA_ID` in that file is set. Then update the Cookies section of `privacy.html` to mention it. Never load anything that sets cookies outside this file.
+
 ## Quote form
 
 `_partials/quote.html` posts JSON (`name, phone, email, town, project, message, submittedAt, source`) to the Make webhook in `form_webhook` (`_partials/site.json`), which feeds the "PL Services" scenario in Make. That scenario and webhook belong to PL Services only. Make answers 200 even when the scenario is switched off, so check its run history, not just the thank-you message.

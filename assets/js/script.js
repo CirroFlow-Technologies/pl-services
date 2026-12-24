@@ -200,8 +200,10 @@ document.documentElement.classList.add('js');
         });
         if (!res.ok) throw new Error(res.status);
         form.reset(); if (pre) preselect();
+        window.trackEvent?.('generate_lead', { form_name: 'quote', service: f.getAll('project').join(', ') });
         say("Thanks! We got your request and we'll be in touch soon.", 'is-sent');
       } catch {
+        window.trackEvent?.('lead_form_error', { form_name: 'quote' });
         say("That didn't go through. Please call 440-541-6681 and we'll get you a quote.", 'is-error');
       } finally { button.disabled = false; }
     });
