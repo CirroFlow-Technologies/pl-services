@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=DM+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=9">
+<link rel="stylesheet" href="/assets/css/styles.css?v=10">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "name": "PL Services LLC", "url": "https://pl-services.vercel.app/", "image": "https://pl-services.vercel.app/assets/images/og-card.jpg", "logo": "https://pl-services.vercel.app/assets/images/logo.png", "telephone": "+1-440-541-6681", "email": "peytonlerch8@gmail.com", "foundingDate": "2021", "founder": {"@type": "Person", "name": "Peyton Lerch"}, "address": {"@type": "PostalAddress", "addressLocality": "Sandusky", "addressRegion": "OH", "addressCountry": "US"}, "areaServed": ["Erie County, Ohio", "Lorain County, Ohio", "Cuyahoga County, Ohio", "Huron County, Ohio", "Ottawa County, Ohio"], "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "08:30", "closes": "20:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Saturday", "Sunday"], "opens": "09:00", "closes": "20:00"}], "sameAs": ["https://www.facebook.com/peyton.lerch.2025/", "https://www.instagram.com/pl.services_/", "https://www.google.com/maps?cid=12459003890287141207"]}</script>
 </head>
 <body>
@@ -74,59 +74,85 @@
 </div>
 <!-- @end nav -->
 <main id="main">
-<section class="hero">
-  <div class="container hero-in">
-    <div>
-      <a class="season" href="#quote"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>Booking now: snow removal and Christmas light takedown</a>
-      <h1>One call.<br>Everything <span class="glow">done.</span></h1>
-      <p class="hero-sub">Snow, lawns, cars, junk, gutters. Peyton and his crew take care of all of it, all over Northern Ohio.</p>
-      <div class="hero-ctas">
-        <a href="#quote" class="btn-primary">Get a free quote</a>
-        <a href="tel:+14405416681" class="btn-outline ph-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>440-541-6681</a>
-      </div>
-      <a class="hero-rate" href="https://www.google.com/maps?cid=12459003890287141207" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><strong>5.0 from 156 reviews</strong> on Google</span></a>
+<section class="page-hero home-hero">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/images/hero-home-wide-m.webp">
+    <img class="page-hero-photo" src="assets/images/hero-home-wide.webp" width="1672" height="941" alt="" fetchpriority="high">
+  </picture>
+  <video class="page-hero-photo" id="hero-video" data-src="assets/videos/home.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+  <div class="container page-hero-c">
+    <p class="eyebrow">Sandusky, Ohio</p>
+    <h1>One call.<br>Everything <span class="glow">done.</span></h1>
+    <p>Peyton and his crew handle snow removal, lawn care, mobile detailing and more across Northern Ohio.</p>
+    <div class="page-hero-ctas">
+      <a href="#quote" class="btn-primary">Get a free quote<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <a href="tel:+14405416681" class="btn-outline ph-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>440-541-6681</a>
     </div>
-    <div class="ba">
-          <img src="assets/images/ba-snow-after.webp" width="600" height="800" alt="Driveway cleared of snow, after" fetchpriority="high">
-          <img class="ba-b" src="assets/images/ba-snow-before.webp" width="600" height="800" alt="Driveway cleared of snow, before" fetchpriority="high">
-          <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
-          <input type="range" min="0" max="100" value="56" aria-label="Driveway cleared of snow: drag to compare before and after">
-        </div>
+    <a class="hero-rate" href="https://www.google.com/maps?cid=12459003890287141207" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><strong>5.0 from 156 reviews</strong> on Google</span></a>
   </div>
 </section>
 
-<section class="section">
+<aside class="season" aria-label="Winter services">
+  <div class="container season-inner">
+    <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5"/></svg>Now booking</strong>
+    <a href="snow-removal.html">Snow removal<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+    <a href="christmas-lights.html">Christmas light takedown<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  </div>
+</aside>
+
+<section class="section services">
   <div class="container">
-    <div class="section-hd"><h2>What we do</h2><p>Need two or three of these? Put them in one text and get one quote.</p></div>
+    <div class="section-hd"><h2>What we do</h2><p>Pick the services you need and get one quote.</p></div>
     <div class="svc-grid">
-      <a href="snow-removal.html" class="svc-card big">
-        <img src="assets/images/snow-removal-3.webp" width="414" height="414" alt="A driveway covered in snow, then plowed clear" loading="lazy">
-        <div class="card-body"><h3>Snow removal</h3><p>Driveways, walkways, steps and small parking lots. Salt if you want it.</p><span class="card-more">See snow removal</span></div>
+      <a href="snow-removal.html" class="svc-card">
+        <img src="assets/images/hero-snow-wide-m.webp" width="900" height="507" alt="" loading="lazy" decoding="async">
+        <div class="card-body">
+          <h3>Snow removal<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+          <p>Driveways, walks and small lots, with optional salting.</p>
+        </div>
       </a>
-      <a href="christmas-lights.html" class="svc-card big">
-        <img src="assets/images/christmas-lights-2.webp" width="414" height="414" alt="House with warm white Christmas lights along the roofline" loading="lazy">
-        <div class="card-body"><h3>Christmas lights</h3><p>We hang them, and we come back and take them down.</p><span class="card-more">See Christmas lights</span></div>
+      <a href="christmas-lights.html" class="svc-card">
+        <img src="assets/images/hero-lights-wide-m.webp" width="900" height="507" alt="" loading="lazy" decoding="async">
+        <div class="card-body">
+          <h3>Christmas lights<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+          <p>Roofline and shrub lighting, from installation to takedown.</p>
+        </div>
       </a>
       <a href="car-detailing.html" class="svc-card">
-        <img src="assets/images/car-detailing-4.webp" width="414" height="414" alt="Minivan interior before and after detailing" loading="lazy">
-        <div class="card-body"><h3>Mobile car detailing</h3><p>Inside and out, in your driveway or at work.</p><span class="card-more">See mobile car detailing</span></div>
+        <img src="assets/images/hero-detailing-m.webp" width="900" height="506" alt="" loading="lazy" decoding="async">
+        <div class="card-body">
+          <h3>Mobile car detailing<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+          <p>Interior and exterior detailing at home or at work.</p>
+        </div>
       </a>
       <a href="lawn-care.html" class="svc-card">
-        <img src="assets/images/finished-mowed-lawn-3.webp" width="414" height="414" alt="Freshly mowed striped lawn in front of a house" loading="lazy">
-        <div class="card-body"><h3>Lawn care</h3><p>Mowing, mulch, beds, trimming and cleanups.</p><span class="card-more">See lawn care</span></div>
+        <img src="assets/images/hero-lawn-m.webp" width="900" height="506" alt="" loading="lazy" decoding="async">
+        <div class="card-body">
+          <h3>Lawn care<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+          <p>Mowing, fresh mulch, planting beds and seasonal cleanups.</p>
+        </div>
       </a>
       <a href="junk-removal.html" class="svc-card">
-        <img src="assets/images/storage-locker-cleanout.webp" width="414" height="414" alt="Storage unit being emptied into a box truck" loading="lazy">
-        <div class="card-body"><h3>Junk removal</h3><p>Garages, storage units, furniture and moves.</p><span class="card-more">See junk removal</span></div>
+        <img src="assets/images/hero-junk-m.webp" width="900" height="506" alt="" loading="lazy" decoding="async">
+        <div class="card-body">
+          <h3>Junk removal<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+          <p>Furniture, appliances, garage cleanouts and moves.</p>
+        </div>
+      </a>
+      <a href="gutter-cleaning.html" class="svc-card">
+        <img src="assets/images/hero-gutters-wide-m.webp" width="900" height="507" alt="" loading="lazy" decoding="async">
+        <div class="card-body">
+          <h3>Gutter cleaning<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></h3>
+          <p>Gutters, downspouts, power washing and bin cleaning.</p>
+        </div>
       </a>
     </div>
-    <p class="more">Also: <a class="card-more" href="gutter-cleaning.html">gutter cleaning, power washing and trash bin cleaning</a>.</p>
   </div>
 </section>
 
 <section class="section">
   <div class="container">
-    <div class="section-hd"><h2>Drag to see the job</h2><p>All real customers, all our work.</p></div>
+    <div class="section-hd"><h2>Before and after</h2><p>Drag the slider on each photo to see the work our crew did.</p></div>
     <div class="ba-grid">
       <figure><div class="ba">
           <img src="assets/images/ba-driveway-after.webp" width="600" height="800" alt="Snow-covered driveway plowed, after" loading="lazy">
@@ -274,7 +300,7 @@
 </footer>
 <div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="sms:+14405416681">Text for a quote</a></div>
 <!-- @end footer -->
-<script src="/assets/js/script.js?v=5" defer></script>
+<script src="/assets/js/script.js?v=6" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
