@@ -39,6 +39,8 @@ Edit nav, footer, proof strip, quote form and map once in `_partials/`, then run
 ## Image and hero-background conventions
 
 - Inner page heroes put the copy on snow and an `<img class="page-hero-photo">` beside it, cut on a slant and with no dark overlay. `.page-hero.plain` is the cyan version with no photo; `.page-hero.night` is the Christmas lights page.
+- The `hero-*-wide` images and the snow, lights, gutters and home videos are generated scenes, not PL Services jobs. Use them only as hero backgrounds, never as service tiles, before/afters or gallery photos. `hero-home-wide` and `home.mp4`/`snow.mp4` are currently unused.
+- `#hero-video` in a page hero gets a play/pause button from `script.js`; phones, reduced motion and data saver start on the still. Any `.ph-item` photo opens in the full-size viewer.
 - Most job photos are only 414px square. Don't show them much wider than about 420px.
 - Before/after photo grids use `.ph-grid` (3-col) or `.ph-grid-4` (4-col), both with responsive breakpoints already defined in `styles.css` (collapsing to 2-col at 768px, 1-col at 480px).
 - **Never add `style="grid-template-columns:repeat(N,1fr)"` inline on a grid element.** Inline styles always win over class-based CSS regardless of media queries, so an inline grid override makes that element immune to the responsive breakpoints — it'll stay stuck at N columns on a 375px phone screen, causing horizontal overflow and squished/unreadable content. This exact bug hit `gallery.html`, `lawn-care.html`, and `gutter-cleaning.html` in earlier passes. If a section needs a non-default column count, give it a dedicated class (see `.ph-grid-4`, `.info-grid-3`, `.county-grid` for the established pattern) and put the override in CSS where the media queries can reach it.

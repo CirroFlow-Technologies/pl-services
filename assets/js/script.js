@@ -191,9 +191,105 @@ document.documentElement.classList.add('js');
     }
   }
 
-  // Lawn page background video: large screens only, and never for reduced-motion or data-saver
-  const v = $('#hero-video');
-  if (v && innerWidth > 900 && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
-    v.src = v.dataset.src; v.play().then(() => v.classList.add('on')).catch(() => {});
+  // Keep the picture visible until a frame is actually playing. On small screens
+  // and metered connections, download video only after a visitor asks for it.
+  const film = $('#hero-video');
+  if (film && film.canPlayType('video/mp4')) {
+    const toggle = document.createElement('button');
+    toggle.className = 'film-toggle';
+    toggle.type = 'button';
+    toggle.setAttribute('aria-controls', film.id);
+    film.after(toggle);
+    const automatic = matchMedia('(min-width: 901px) and (prefers-reduced-motion: no-preference)');
+    const network = navigator.connection;
+    let choice = null, visible = !('IntersectionObserver' in window);
+    const display = playing => {
+      toggle.classList.toggle('playing', playing);
+      toggle.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
+    };
+    const syncFilm = () => {
+      const requested = choice ?? (automatic.matches && !network?.saveData);
+      if (!requested || !visible || document.hidden) {
+        film.pause();
+        return;
+      }
+      if (!film.hasAttribute('src')) film.src = film.dataset.src;
+      film.play().catch(err => {
+        if (err.name === 'AbortError') return;
+        choice = false;
+        display(false);
+      });
+    };
+    display(false);
+    film.addEventListener('playing', () => {
+      film.classList.add('on');
+      display(true);
+    });
+    film.addEventListener('pause', () => display(false));
+    film.addEventListener('error', () => {
+      choice = false;
+      film.classList.remove('on');
+      toggle.remove();
+    });
+    toggle.addEventListener('click', () => {
+      choice = film.paused;
+      syncFilm();
+    });
+    automatic.addEventListener('change', () => {
+      if (!automatic.matches) choice = null;
+      syncFilm();
+    });
+    network?.addEventListener('change', syncFilm);
+    document.addEventListener('visibilitychange', syncFilm);
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncFilm();
+      });
+      observer.observe(film);
+    } else syncFilm();
+  }
+
+  // A native modal keeps the photo in focus and restores focus on close.
+  const photos = $$('.ph-item img');
+  if (photos.length && window.HTMLDialogElement) {
+    const viewer = document.createElement('dialog');
+    viewer.className = 'viewer';
+    viewer.setAttribute('aria-label', 'Job photos');
+    viewer.innerHTML = `
+      <button type="button" class="close" aria-label="Close photo" autofocus>×</button>
+      <img alt="">
+      <div class="viewer-nav">
+        <button type="button" aria-label="Previous photo">←</button>
+        <span aria-live="polite"></span>
+        <button type="button" aria-label="Next photo">→</button>
+      </div>`;
+    document.body.append(viewer);
+    const image = $('img', viewer);
+    let index = 0;
+    const show = i => {
+      index = (i + photos.length) % photos.length;
+      const source = photos[index];
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      $('span', viewer).textContent = (index + 1) + ' / ' + photos.length;
+    };
+    photos.forEach((photo, i) => {
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.className = 'view-photo';
+      open.setAttribute('aria-haspopup', 'dialog');
+      open.setAttribute('aria-label', 'View photo ' + (i + 1) + ', ' + photo.alt);
+      photo.after(open);
+      open.addEventListener('click', () => { show(i); viewer.showModal(); });
+    });
+    $('.close', viewer).addEventListener('click', () => viewer.close());
+    $('.viewer-nav button:first-child', viewer).addEventListener('click', () => show(index - 1));
+    $('.viewer-nav button:last-child', viewer).addEventListener('click', () => show(index + 1));
+    viewer.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   }
 })();

@@ -25,7 +25,7 @@
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon-16.png">
 <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/styles.css?v=10">
+<link rel="stylesheet" href="/assets/css/styles.css?v=11">
 </head>
 <body>
 <!-- @partial nav -->
@@ -71,15 +71,23 @@
 </div>
 <!-- @end nav -->
 <main id="main">
-<section class="page-hero plain">
-  
+<section class="page-hero plain gallery-hero">
   <div class="container page-hero-c">
-    <h1>Before.<br><span class="glow">After.</span></h1>
-    <p>Real jobs for real customers around Sandusky and Northern Ohio.</p>
-    <div class="page-hero-ctas">
-      <a href="#quote" class="btn-primary">Get a free quote</a>
-      <a href="tel:+14405416681" class="btn-outline ph-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>440-541-6681</a>
+    <div class="gallery-intro">
+      <p class="eyebrow">Our work</p>
+      <h1>Before.<br><span class="glow">After.</span></h1>
+      <p>Drag the slider to see how the crew cleared this driveway. Explore more jobs around Sandusky below.</p>
+      <div class="page-hero-ctas">
+        <a href="#quote" class="btn-primary">Get a free quote</a>
+        <a href="tel:+14405416681" class="btn-outline ph-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>440-541-6681</a>
+      </div>
     </div>
+    <div class="ba">
+          <img src="assets/images/ba-snow-after.webp" width="780" height="1048" alt="Snow cleared from a concrete drive, after" fetchpriority="high">
+          <img class="ba-b" src="assets/images/ba-snow-before.webp" width="780" height="1048" alt="Snow cleared from a concrete drive, before" fetchpriority="high">
+          <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+          <input type="range" min="0" max="100" value="56" aria-label="Snow cleared from a concrete drive: drag to compare before and after">
+        </div>
   </div>
 </section>
 <!-- @partial proof -->
@@ -403,7 +411,7 @@
 </footer>
 <div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="sms:+14405416681">Text for a quote</a></div>
 <!-- @end footer -->
-<script src="/assets/js/script.js?v=6" defer></script>
+<script src="/assets/js/script.js?v=7" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
