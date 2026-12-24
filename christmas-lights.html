@@ -107,7 +107,7 @@
           <div class="svc-list-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#49DCF7" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><div><strong>Takedown</strong> Lights off the house in January, without you on a frozen ladder.</div></div>
           <div class="svc-list-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#49DCF7" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><div><strong>Rooflines and peaks</strong> Straight runs along gutters, gables and garages.</div></div>
           <div class="svc-list-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#49DCF7" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><div><strong>Bushes, trees and railings</strong> Whatever you want lit out front.</div></div>
-          <div class="svc-list-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#49DCF7" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><div><strong>Next season</strong> Send us a request now and we'll have you on the list before the fall rush.</div></div>
+          <div class="svc-list-item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#49DCF7" stroke-width="2.4" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg><div><strong>Next season</strong> Text us now and we'll have you on the list before the fall rush.</div></div>
       </div>
     </div>
   </div>
@@ -127,46 +127,38 @@
 <!-- @partial quote -->
 <section class="quote-section" id="quote">
   <div class="container quote-inner">
-    <form class="qf-form" id="quote-form" method="post" action="https://hook.us2.make.com/6nwp2j17smg13dhvxnoick9s5bxw4a6b">
-      <div>
-        <h2>Get a free quote</h2>
-        <p class="qf-sub">Tell us what you need and we'll get back to you with a price.</p>
-      </div>
-      <div class="form-row">
-        <div><label for="q-name">Name</label><input class="ff" id="q-name" name="name" type="text" autocomplete="name" required></div>
-        <div><label for="q-phone">Phone</label><input class="ff" id="q-phone" name="phone" type="tel" autocomplete="tel" required></div>
-      </div>
-      <div class="form-row">
-        <div><label for="q-email">Email</label><input class="ff" id="q-email" name="email" type="email" autocomplete="email" required></div>
-        <div><label for="q-town">Town or address <span>(optional)</span></label><input class="ff" id="q-town" name="town" type="text" autocomplete="street-address"></div>
-      </div>
-      <fieldset aria-describedby="q-status">
-        <legend>What do you need?</legend>
+    <form class="qf-form" id="quote-form">
+      <h2>Tell Peyton what you need</h2>
+      <p class="qf-sub">Tap a few boxes and we'll write the message for you. Quotes are free.</p>
+      <fieldset>
+        <legend>What needs doing?</legend>
         <div class="svc-toggles">
-          <label class="t-btn"><input type="checkbox" name="project" value="snow removal"><span>Snow removal</span></label>
-          <label class="t-btn"><input type="checkbox" name="project" value="Christmas lights"><span>Christmas lights</span></label>
-          <label class="t-btn"><input type="checkbox" name="project" value="car detailing"><span>Car detailing</span></label>
-          <label class="t-btn"><input type="checkbox" name="project" value="lawn care"><span>Lawn care</span></label>
-          <label class="t-btn"><input type="checkbox" name="project" value="junk removal"><span>Junk removal</span></label>
-          <label class="t-btn"><input type="checkbox" name="project" value="furniture moving"><span>Moving</span></label>
-          <label class="t-btn"><input type="checkbox" name="project" value="gutter cleaning"><span>Gutters</span></label>
-          <label class="t-btn"><input type="checkbox" name="project" value="power washing"><span>Power washing</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="snow removal"><span>Snow removal</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="Christmas lights"><span>Christmas lights</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="car detailing"><span>Car detailing</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="lawn care"><span>Lawn care</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="junk removal"><span>Junk removal</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="furniture moving"><span>Moving</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="gutter cleaning"><span>Gutters</span></label>
+          <label class="t-btn"><input type="checkbox" name="svc" value="power washing"><span>Power washing</span></label>
         </div>
       </fieldset>
-      <div><label for="q-message">Details <span>(optional)</span></label><textarea class="ff" id="q-message" name="message" rows="4" placeholder="Two-car driveway, need it done before work"></textarea></div>
-      <div class="q-send">
-        <button class="btn-primary" type="submit">Send my request</button>
-        <p class="form-note" id="q-status" role="status"></p>
+      <div class="form-row">
+        <div><label for="q-name">Your name</label><input class="ff" id="q-name" name="name" type="text" autocomplete="given-name"></div>
+        <div><label for="q-town">Town or address</label><input class="ff" id="q-town" name="town" type="text" autocomplete="address-level2"></div>
       </div>
+      <div><label for="q-note">Anything else? <span>(optional)</span></label><textarea class="ff" id="q-note" name="note" rows="3" placeholder="Two-car driveway, need it done before work"></textarea></div>
     </form>
-    <aside class="q-side">
-      <img src="assets/images/peyton-lerch.webp" width="414" height="414" alt="Peyton Lerch, owner of PL Services" loading="lazy">
-      <div>
-        <h3>Rather talk it through?</h3>
-        <a class="q-call" href="tel:+14405416681">440-541-6681</a>
-        <p>Mon to Fri, 8:30am to 8pm<br>Sat and Sun, 9am to 8pm</p>
+    <div class="q-phone">
+      <div class="q-phone-top"><img src="assets/images/peyton-avatar.webp" width="44" height="44" alt="" loading="lazy"><div><strong>Peyton, PL Services</strong><span>440-541-6681</span></div></div>
+      <div class="q-thread"><p class="q-bubble" id="q-preview" aria-live="off">Hi Peyton, I found PL Services online and I'd like a free quote.</p></div>
+      <div class="q-send">
+        <a class="btn-primary" id="q-text" href="sms:+14405416681">Text this to Peyton</a>
+        <a class="btn-outline" id="q-mail" href="mailto:peytonlerch8@gmail.com?subject=Quote%20request">Email it instead</a>
+        <button class="q-copy" id="q-copy" type="button">Copy the message</button>
       </div>
-    </aside>
+      <p class="form-note" id="q-status" role="status">Opens your own messages app. You press send.</p>
+    </div>
   </div>
 </section>
 <!-- @end quote -->
@@ -175,7 +167,7 @@
   <div class="container area-inner">
     <div>
       <h2>Based in Sandusky. Out in five counties.</h2>
-      <p>We work across <strong>Erie, Lorain, Cuyahoga, Huron</strong> and <strong>Ottawa</strong> counties. Not sure if you're in range? <a style="white-space:nowrap" href="contact.html#quote">Ask us</a>.</p>
+      <p>We work across <strong>Erie, Lorain, Cuyahoga, Huron</strong> and <strong>Ottawa</strong> counties. Not sure if you're in range? <a style="white-space:nowrap" href="sms:+14405416681">Text and ask</a>.</p>
     </div>
 <svg class="area-map" viewBox="0 0 760 470" role="img" aria-label="Map of the five counties PL Services covers: Ottawa, Erie, Lorain, Cuyahoga and Huron, with Sandusky marked">
 <g class="m-near"><path d="M29.8 165.6L55.9 165.2L55.9 185.3L189.8 184.9L188.5 198.0L225.7 197.6L227.0 262.4L228.2 278.2L146.4 277.4L86.9 279.4L27.3 279.0L29.8 165.6Z"/><path d="M27.3 318.9L27.3 279.0L86.9 279.4L146.4 277.4L228.2 278.2L231.9 397.2L223.2 398.8L134.0 398.8L27.3 399.6L27.3 318.9Z"/><path d="M134.0 398.8L223.2 398.8L231.9 397.2L267.9 397.6L266.6 528.5L222.0 528.1L222.0 531.6L134.0 532.4L134.0 398.8Z"/><path d="M267.9 397.6L368.3 399.2L373.3 399.2L373.3 477.1L384.4 484.2L386.9 521.4L400.6 521.4L401.8 600.4L388.2 602.4L302.6 602.8L301.4 529.7L266.6 528.5L267.9 397.6Z"/><path d="M401.8 365.6L458.8 366.4L458.8 399.6L473.7 399.6L475.0 548.6L441.5 548.6L442.7 594.5L401.8 600.4L400.6 521.4L386.9 521.4L384.4 484.2L373.3 477.1L373.3 399.2L368.3 399.2L367.1 365.6L401.8 365.6Z"/><path d="M458.8 366.4L460.1 332.8L492.3 332.8L493.6 303.9L527.0 303.9L528.3 269.1L560.5 269.1L627.5 268.3L626.2 401.2L473.7 399.6L458.8 399.6L458.8 366.4Z"/><path d="M627.5 268.3L668.4 267.9L657.2 234.3L727.9 235.5L727.9 401.2L719.2 401.2L718.0 438.7L639.9 435.2L639.9 401.2L626.2 401.2L627.5 268.3Z"/><path d="M-132.6 171.5L-131.4 64.4L-90.5 62.8L16.2 58.4L17.4 68.7L43.5 79.8L59.6 73.1L91.8 98.7L115.4 109.0L28.6 111.0L-24.7 111.8L-38.4 133.1L-70.6 152.5L-73.1 169.1L-85.5 181.4L-132.6 205.1L-132.6 171.5Z"/><path d="M-132.6 205.1L-85.5 181.4L-73.1 169.1L-70.6 152.5L-38.4 133.1L-24.7 111.8L28.6 111.0L29.8 165.6L27.3 279.0L27.3 318.9L-131.4 318.5L-132.6 205.1Z"/><path d="M694.4 105.1L710.5 86.1L765.1 45.8L777.5 45.4L824.6 19.7L863.1 2.3L861.8 66.7L828.3 67.1L828.3 100.7L761.4 100.7L761.4 133.5L729.1 133.5L695.7 133.5L694.4 105.1Z"/><path d="M729.1 133.5L761.4 133.5L761.4 100.7L828.3 100.7L828.3 67.1L861.8 66.7L863.1 164.8L863.1 235.5L727.9 235.5L729.1 133.5Z"/><path d="M473.7 399.6L626.2 401.2L639.9 401.2L639.9 435.2L638.6 548.6L475.0 548.6L473.7 399.6Z"/><path d="M727.9 235.5L863.1 235.5L863.1 334.0L863.1 401.6L833.3 401.2L727.9 401.2L727.9 235.5Z"/></g>
@@ -234,10 +226,10 @@
     </div>
   </div>
 </footer>
-<div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="contact.html#quote">Get a free quote</a></div>
+<div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="sms:+14405416681">Text for a quote</a></div>
 <!-- @end footer -->
 <script src="/assets/js/analytics.js?v=1" defer></script>
-<script src="/assets/js/script.js?v=9" defer></script>
+<script src="/assets/js/script.js?v=7" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
