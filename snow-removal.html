@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=DM+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=9">
+<link rel="stylesheet" href="/assets/css/styles.css?v=10">
 </head>
 <body data-service="snow removal">
 <!-- @partial nav -->
@@ -74,7 +74,11 @@
 <!-- @end nav -->
 <main id="main">
 <section class="page-hero">
-  <img class="page-hero-photo" src="assets/images/hero-snow.webp" alt="" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/images/hero-snow-wide-m.webp">
+    <img class="page-hero-photo" src="assets/images/hero-snow-wide.webp" width="1672" height="941" alt="" fetchpriority="high">
+  </picture>
+  <video class="page-hero-photo" id="hero-video" data-src="assets/videos/snow.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="container page-hero-c">
     <p class="eyebrow">Snow removal</p>
     <h1>Your driveway.<br><span class="glow">Cleared.</span></h1>
@@ -284,7 +288,7 @@
 </footer>
 <div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="sms:+14405416681">Text for a quote</a></div>
 <!-- @end footer -->
-<script src="/assets/js/script.js?v=5" defer></script>
+<script src="/assets/js/script.js?v=6" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

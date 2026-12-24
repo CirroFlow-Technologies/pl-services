@@ -27,7 +27,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800;900&family=DM+Sans:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/css/styles.css?v=9">
+<link rel="stylesheet" href="/assets/css/styles.css?v=10">
 </head>
 <body data-service="gutter cleaning">
 <!-- @partial nav -->
@@ -74,11 +74,15 @@
 <!-- @end nav -->
 <main id="main">
 <section class="page-hero">
-  <img class="page-hero-photo" src="assets/images/hero-gutters.webp" alt="" fetchpriority="high">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/images/hero-gutters-wide-m.webp">
+    <img class="page-hero-photo" src="assets/images/hero-gutters-wide.webp" width="1672" height="941" alt="" fetchpriority="high">
+  </picture>
+  <video class="page-hero-photo" id="hero-video" data-src="assets/videos/gutters.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
   <div class="container page-hero-c">
     <p class="eyebrow">Gutters and power washing</p>
     <h1>Clear gutters.<br><span class="glow">Clean property.</span></h1>
-    <p>Packed gutters send water where you don't want it. We clear them, flush the downspouts, and wash whatever else needs it.</p>
+    <p>We remove leaves and debris, flush your downspouts and power wash around your home.</p>
     <div class="page-hero-ctas">
       <a href="#quote" class="btn-primary">Get a free quote</a>
       <a href="tel:+14405416681" class="btn-outline ph-icon-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>440-541-6681</a>
@@ -290,7 +294,7 @@
 </footer>
 <div class="mobile-cta"><a href="tel:+14405416681">Call</a><a class="is-main" href="sms:+14405416681">Text for a quote</a></div>
 <!-- @end footer -->
-<script src="/assets/js/script.js?v=5" defer></script>
+<script src="/assets/js/script.js?v=6" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
